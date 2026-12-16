@@ -1,31 +1,17 @@
-YAML
-name: Actualizar Datos Dengue MINSA / CDC
-
-on:
-  schedule:
-    - cron: '30 13 * * *'
-  workflow_dispatch:
-
+name: Actualizar Datos Dengue MINSA CDC
+on: [workflow_dispatch]
 permissions:
   contents: write
-
 jobs:
   update-data:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Ejecutar script de actualización
-        run: python scripts/update_dengue.py
-
-      - name: Guardar cambios en el repositorio
-        run: |
+      - run: python scripts/update_dengue.py
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
