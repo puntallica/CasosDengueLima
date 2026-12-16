@@ -1,1 +1,32 @@
+name: Actualizar Datos Dengue MINSA / CDC
 
+on:
+  schedule:
+    - cron: '30 13 * * *' # 13:30 UTC equivale a 08:30 AM hora Perú (PET)
+  workflow_dispatch:      # Permite ejecutarlo manualmente con un botón
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar script de actualización
+        run: python scripts/update_dengue.py
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore: actualizar corte epidemiológico dengue" || exit 0
+          git push
