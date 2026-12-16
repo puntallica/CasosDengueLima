@@ -1,1 +1,10 @@
-
+{
+  "ultima_actualizacion": "16/12/2026 08:30 AM (PET)",
+  "fuentes": ["CDC Perú", "MINSA Datos Abiertos", "DIRESA Callao"],
+  "resumen": {
+    "total_casos": 0,
+    "lima_metropolitana": 0,
+    "callao": 0
+  },
+  "distritos": []
+}
