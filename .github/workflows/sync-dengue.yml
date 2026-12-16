@@ -1,9 +1,10 @@
+YAML
 name: Actualizar Datos Dengue MINSA / CDC
 
 on:
   schedule:
-    - cron: '30 13 * * *' # 13:30 UTC equivale a 08:30 AM hora Perú (PET)
-  workflow_dispatch:      # Permite ejecutarlo manualmente con un botón
+    - cron: '30 13 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
