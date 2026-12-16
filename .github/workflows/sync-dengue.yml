@@ -1,5 +1,5 @@
 name: Actualizar Datos Dengue MINSA CDC
-on: [workflow_dispatch]
+on: {workflow_dispatch: {}, schedule: [{cron: '30 13 * * *'}]}
 permissions:
   contents: write
 jobs:
